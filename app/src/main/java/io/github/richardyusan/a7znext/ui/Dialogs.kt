@@ -156,7 +156,7 @@ fun OverwriteUi(d: OverwriteDialog) {
         ) {
             FileIcon(path.trimEnd('/').substringAfterLast('/'), path.endsWith("/"), Modifier.size(40.dp))
             Column {
-                Text(path, color = l.text, fontSize = 14.sp, lineHeight = 18.sp, maxLines = 5, overflow = TextOverflow.StartEllipsis)
+                Text(path, color = l.text, fontSize = 14.sp, lineHeight = 18.sp)
                 if (size >= 0) Text(Lang.format(Ids.IDS_FILE_SIZE, Panel.formatSize(size)), color = l.dimText, fontSize = 13.sp)
                 if (time.isNotEmpty()) Text(Lang[Ids.IDS_PROP_MTIME] + ": " + time, color = l.dimText, fontSize = 13.sp)
             }
@@ -319,7 +319,7 @@ fun LinkUi(app: App, d: LinkDialog) = DialogFrame(Lang[Ids.IDD_LINK], d::back, 5
 @Composable
 fun PermissionsUi(d: PermissionsDialog) = DialogFrame(tr("Permissions"), d::back, 460.dp, buttons = { OkCancel(d::back) { d.close(Unit) } }) {
     val l = look
-    Text(if (d.paths.size == 1) d.paths[0] else Lang.format(Ids.IDS_N_SELECTED_ITEMS, d.paths.size), color = l.dimText, fontSize = 13.sp, maxLines = 3, overflow = TextOverflow.StartEllipsis)
+    Text(if (d.paths.size == 1) d.paths[0] else Lang.format(Ids.IDS_N_SELECTED_ITEMS, d.paths.size), color = l.dimText, fontSize = 13.sp)
     Column(Modifier.fillMaxWidth().clip(l.smallShape).border(1.dp, l.border, l.smallShape).padding(vertical = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.weight(1.3f))
@@ -419,7 +419,11 @@ fun ProgressUi(app: App, d: ProgressDialog) {
         if (!op.isFinished) {
             if (i.status.isNotEmpty()) Text(i.status, color = l.text, fontSize = 14.sp, maxLines = 1)
             Column(Modifier.fillMaxWidth().height(36.dp)) {
-                Text(i.filePath, color = l.text, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                // folder and name are in separate lines, as in 7-Zip
+                val k = i.filePath.trimEnd('/').lastIndexOf('/') + 1
+                for (t in listOf(i.filePath.substring(0, k), i.filePath.substring(k))) {
+                    if (t.isNotEmpty()) Text(t, color = l.text, fontSize = 13.sp, lineHeight = 17.sp, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                }
             }
             val modifier = Modifier.fillMaxWidth().height(10.dp).clip(l.smallShape)
             val color = if (op.isPaused) Color(0xFFF5B800) else Color(0xFF12A52E)

@@ -273,7 +273,7 @@ fun FileList(app: App, p: Panel, onFocus: () -> Unit = {}, onMenu: (Int) -> Unit
                         .then(if (i == p.focused) Modifier.border(1.dp, look.focus, look.smallShape) else Modifier).itemClick(p, i, onOpen, onMenu, onFocus)
                     if (large) Column(base.fillMaxWidth().height(116.dp).padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box { ItemIcon(app, p, i, 62.dp, 200); if (sel) SelectedMark(Modifier.align(Alignment.BottomEnd)) }
-                        Text(p.name(i), Modifier.padding(top = 4.dp), color = look.text, fontSize = 13.sp, lineHeight = 15.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                        Text(p.name(i), Modifier.padding(top = 4.dp), color = look.text, fontSize = 13.sp, lineHeight = 15.sp, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     } else Row(base.fillMaxWidth().height(44.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         SelectIcon(app, p, i, if (p.viewMode == ViewMode.LIST) 24.dp else 32.dp, onFocus)
                         Text(p.name(i), Modifier.padding(start = 8.dp), color = look.text, fontSize = 14.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -376,7 +376,7 @@ private fun DetailsList(app: App, p: Panel, rows: IntArray, onFocus: () -> Unit,
                             SelectIcon(app, p, i, 32.dp, onFocus)
                             Column(Modifier.padding(start = 8.dp)) {
                                 val prefix = if (i >= 0 && i < p.items.size) p.items.prefix(i) else ""
-                                Text(p.name(i), color = l.text, fontSize = 14.sp, lineHeight = 17.sp, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                                Text(p.name(i), color = l.text, fontSize = 14.sp, lineHeight = 17.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 if (prefix.isNotEmpty()) Text(prefix, color = l.dimText, fontSize = 11.sp, lineHeight = 13.sp, maxLines = 1, overflow = TextOverflow.StartEllipsis)
                             }
                         } else Text(
