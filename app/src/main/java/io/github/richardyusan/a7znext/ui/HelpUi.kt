@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
@@ -26,6 +27,8 @@ import io.github.richardyusan.a7znext.logic.HelpScreen
 import java.io.ByteArrayInputStream
 
 private const val HELP_HOST = "https://help.a7znext/"
+
+// WebView can draw outside of its area, so it needs clipToBounds()
 
 /** Web pages without scripts, network and access to files */
 @SuppressLint("SetJavaScriptEnabled")
@@ -82,7 +85,7 @@ fun HelpUi(d: HelpScreen) {
                 loadUrl(HELP_HOST + d.topic)
                 web = this
             }
-        }, Modifier.fillMaxWidth().weight(1f), onRelease = { it.destroy() })
+        }, Modifier.fillMaxWidth().weight(1f).clipToBounds(), onRelease = { it.destroy() })
     }
 }
 
@@ -93,5 +96,5 @@ fun PreviewUi(html: String, modifier: Modifier) {
         newWebView(context, true, { url -> if (url.startsWith("data:")) null else WebResourceResponse("text/plain", "utf-8", ByteArrayInputStream(ByteArray(0))) }) { }.apply {
             settings.blockNetworkLoads = true
         }
-    }, modifier.fillMaxSize(), onRelease = { it.destroy() }) { it.loadDataWithBaseURL(null, html, "text/html", "utf-8", null) }
+    }, modifier.fillMaxSize().clipToBounds(), onRelease = { it.destroy() }) { it.loadDataWithBaseURL(null, html, "text/html", "utf-8", null) }
 }
