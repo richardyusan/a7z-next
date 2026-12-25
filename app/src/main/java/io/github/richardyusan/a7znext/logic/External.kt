@@ -10,6 +10,7 @@ import android.provider.OpenableColumns
 import android.system.Os
 import androidx.core.content.FileProvider
 import io.github.richardyusan.a7znext.R
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.lang.tr
@@ -89,7 +90,7 @@ suspend fun App.share(p: Panel) {
 
 fun App.copyText(text: String) {
     val c = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    c.setPrimaryClip(ClipData.newPlainText("7-Zip", text))
+    c.setPrimaryClip(ClipData.newPlainText(APP_NAME, text))
     toast = tr("Copied")
 }
 
@@ -107,7 +108,7 @@ private suspend fun App.updateWatched(w: WatchedFile) {
         return
     }
     // the file of root explorer
-    if (!confirm("7-Zip", Lang.format(Ids.IDS_WANT_UPDATE_MODIFIED_FILE, w.name))) return
+    if (!confirm(APP_NAME, Lang.format(Ids.IDS_WANT_UPDATE_MODIFIED_FILE, w.name))) return
     val path = w.folder.path + w.name
     val errno = io { if (w.file.length() > Notepad.MAX_SIZE) 27 else w.folder.engine.fileWrite(path, w.file.readBytes()) }
     if (errno != 0) errno(errno, Lang.format(Ids.IDS_CANNOT_UPDATE_FILE, path))

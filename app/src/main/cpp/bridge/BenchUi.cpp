@@ -345,5 +345,5 @@ void Bench_GetSystemInfo(UStringVector &strings)
   s += " : ";
   AddCpuFeatures(s);
   strings.Add(UString(s.Ptr()));
-  strings.Add(UString("7-Zip " MY_VERSION_CPU));
+  strings.Add(UString("A7z-next " MY_VERSION_CPU));
 }

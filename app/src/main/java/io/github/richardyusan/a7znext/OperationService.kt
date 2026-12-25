@@ -15,6 +15,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.logic.App
@@ -49,7 +50,7 @@ class OperationService : Service() {
         }
         if (wakeLock == null) {
             val pm = getSystemService(POWER_SERVICE) as PowerManager
-            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "7-Zip:operation").apply {
+            wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "$APP_NAME:operation").apply {
                 setReferenceCounted(false)
                 acquire(6 * 3600 * 1000L)
             }
@@ -110,7 +111,7 @@ class OperationService : Service() {
 
         private fun baseNotification(c: Context) =
             builder(c, channel(c, CHANNEL_PROGRESS, Lang[Ids.IDT_PROGRESS_PROCESSED].trimEnd(':'), NotificationManager.IMPORTANCE_LOW))
-                .setOngoing(true).setOnlyAlertOnce(true).setSilent(true).setContentTitle("7-Zip")
+                .setOngoing(true).setOnlyAlertOnce(true).setSilent(true).setContentTitle(APP_NAME)
                 .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
 
         /** It's called while an operation works */
@@ -151,7 +152,7 @@ class OperationService : Service() {
 
         /** The operation waits for the user: password, overwrite */
         fun question(c: Context, app: App, op: Operation) {
-            if (!app.isForeground) result(c, op.title, io.github.richardyusan.a7znext.lang.tr("7-Zip waits for your answer"))
+            if (!app.isForeground) result(c, op.title, io.github.richardyusan.a7znext.lang.tr("A7z-next waits for your answer"))
         }
 
         private fun result(c: Context, title: String, text: String) {

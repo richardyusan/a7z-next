@@ -47,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.logic.AboutDialog
@@ -181,7 +182,7 @@ fun OkCancel(onCancel: () -> Unit, okText: String = Lang[Ids.OK], enabled: Boole
 }
 
 @Composable
-private fun BusyUi(d: BusyDialog) = DialogFrame("7-Zip", null, 320.dp) {
+private fun BusyUi(d: BusyDialog) = DialogFrame(APP_NAME, null, 320.dp) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         CircularProgressIndicator(Modifier.size(28.dp), color = look.accent, strokeWidth = 3.dp)
         Label(d.text)

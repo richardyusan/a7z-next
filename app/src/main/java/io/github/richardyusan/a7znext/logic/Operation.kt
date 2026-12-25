@@ -10,6 +10,7 @@ import io.github.richardyusan.a7znext.engine.Engine
 import io.github.richardyusan.a7znext.engine.EngineException
 import io.github.richardyusan.a7znext.engine.EngineListener
 import io.github.richardyusan.a7znext.engine.S_OK
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -209,7 +210,7 @@ suspend fun App.run(
             dialog.close(Unit)
         }
         if (showErrors && res.errorText.isNotEmpty())
-            message(errorCaption ?: res.errorTitle.ifEmpty { "7-Zip" }, res.errorText, MessageKind.ERROR)
+            message(errorCaption ?: res.errorTitle.ifEmpty { APP_NAME }, res.errorText, MessageKind.ERROR)
         res
     } finally {
         op.isFinished = true

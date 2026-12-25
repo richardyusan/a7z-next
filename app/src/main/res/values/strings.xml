@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">7-Zip</string>
-    <string name="open_archive">Open in 7-Zip</string>
+    <string name="app_name" translatable="false">A7z-next</string>
+    <string name="open_archive">Open in A7z-next</string>
     <string name="add_to_archive">Add to archive</string>
-    <string name="notepad">7-Zip Notepad</string>
-    <string name="image_viewer">7-Zip Image Viewer</string>
+    <string name="notepad">A7z-next Notepad</string>
+    <string name="image_viewer">A7z-next Image Viewer</string>
 </resources>

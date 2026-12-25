@@ -6,7 +6,7 @@
 
 INDONESIAN = {
     "About": "Tentang",
-    "About 7-Zip...": "Tentang 7-Zip...",
+    "About A7z-next...": "Tentang A7z-next...",
     "Add": "Tambah",
     "Add and replace files": "Tambah dan ganti berkas",
     "Add folder to favorites": "Tambahkan folder ini ke favorit",

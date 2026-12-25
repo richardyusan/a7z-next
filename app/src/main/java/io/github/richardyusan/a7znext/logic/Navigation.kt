@@ -8,6 +8,7 @@ import io.github.richardyusan.a7znext.engine.Engine
 import io.github.richardyusan.a7znext.engine.FolderOp
 import io.github.richardyusan.a7znext.engine.S_FALSE
 import io.github.richardyusan.a7znext.engine.S_OK
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.lang.tr
@@ -75,7 +76,7 @@ private suspend fun App.openSubFolder(p: Panel, f: FolderRef, i: Int) {
 /** The app has no access to the folder. */
 private suspend fun App.offerRoot(): Boolean {
     if (!settings.rootMode) return false
-    return confirm(tr("Root access"), tr("7-Zip has no access to this folder. Do you want to open it with root access?"))
+    return confirm(tr("Root access"), tr("A7z-next has no access to this folder. Do you want to open it with root access?"))
 }
 
 /** File isn't an archive and its type isn't known */
@@ -134,7 +135,7 @@ suspend fun App.openArchive(p: Panel, i: Int, type: String, showErrors: Boolean 
         throw e
     }
     // 7-Zip shows warnings: type of archive is different from the extension
-    if (message.isNotEmpty()) message("7-Zip", message, MessageKind.WARNING)
+    if (message.isNotEmpty()) message(APP_NAME, message, MessageKind.WARNING)
     return S_OK
 }
 
@@ -166,14 +167,14 @@ suspend fun App.closeArchive(p: Panel): Boolean {
     // the archive that is in another archive was changed: CPanel::CloseOneLevel()
     if (level.tempDir != null && io { f.engine.folderArcWasChanged(f.handle) }) {
         val file = io { f.engine.folderArcFile(f.handle) }
-        if (file != null && confirm("7-Zip", Lang.format(Ids.IDS_WANT_UPDATE_MODIFIED_FILE, level.itemName))) {
+        if (file != null && confirm(APP_NAME, Lang.format(Ids.IDS_WANT_UPDATE_MODIFIED_FILE, level.itemName))) {
             val parent = level.parent
             val res = run(parent.engine, Lang[Ids.IDS_PROGRESS_COMPRESSING], showErrors = false) { op ->
                 parent.engine.opFolder(op.handle, parent.handle, FolderOp.UPDATE_FILE, intArrayOf(level.itemIndex), file)
             }
             if (!res.isOk) {
                 error(Lang.format(Ids.IDS_CANNOT_UPDATE_FILE, file) + "\n" + res.errorText)
-                if (!confirm("7-Zip", tr("Do you want to close the archive without saving the changes?"), MessageKind.WARNING)) return false
+                if (!confirm(APP_NAME, tr("Do you want to close the archive without saving the changes?"), MessageKind.WARNING)) return false
             }
         }
     }
@@ -318,7 +319,7 @@ suspend fun App.editText(p: Panel, i: Int, readOnly: Boolean) {
 /** The file from archive was changed: CPanel::OnOpenItemChanged() */
 suspend fun App.updateInArchive(p: Panel, f: FolderRef, i: Int, file: String): Boolean {
     val name = File(file).name
-    if (!confirm("7-Zip", Lang.format(Ids.IDS_WANT_UPDATE_MODIFIED_FILE, name))) return false
+    if (!confirm(APP_NAME, Lang.format(Ids.IDS_WANT_UPDATE_MODIFIED_FILE, name))) return false
     val res = run(f.engine, Lang[Ids.IDS_PROGRESS_COMPRESSING], showErrors = false) { op ->
         f.engine.opFolder(op.handle, f.handle, FolderOp.UPDATE_FILE, intArrayOf(i), file)
     }

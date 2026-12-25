@@ -89,7 +89,7 @@ Files that aren't archives, texts or images are opened in other apps. **Tools �
 Choose **Tools → Root explorer** (settings: **Tools → Options → Root**). The device must have Magisk, KernelSU, APatch or a similar program that gives `su`.
 <img src="docs/screenshots/root.png" width="200" align="right" alt="Root explorer">
 
-Then 7-Zip works with files of the system through a separate process with root access; without this option the app never asks for it.
+Then A7z-next works with files of the system through a separate process with root access; without this option the app never asks for it.
 
 - All commands work in protected folders: copy, move, delete, rename, edit, archive and extract.
 - Permissions, owner and group can be changed, also for all files in a folder. The SELinux context is shown.
@@ -137,4 +137,4 @@ python3 termux/tests/test_a7z.py
 - **sora-editor**: Copyright © Rosemoe and contributors, GNU LGPL 2.1 or later. It is the text field of the notepad.
 - **Jetpack Compose, AndroidX and Kotlin**: Apache License 2.0.
 
-All license texts are also in the app: **Help → About 7-Zip**.
+All license texts are also in the app: **Help → About A7z-next**.

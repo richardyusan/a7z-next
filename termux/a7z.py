@@ -1455,7 +1455,7 @@ class App:
         self.menu(tr("Tools"), items + [None, ("test", tr("Benchmark"), self.benchmark), ("info", tr("Version of 7-Zip"), self.version)])
 
     def menu_help(self):
-        self.menu(tr("Help"), [("text", tr("Contents..."), lambda: self.message(tr("HELP"), tr("Help"))), ("info", tr("About 7-Zip..."), self.about)])
+        self.menu(tr("Help"), [("text", tr("Contents..."), lambda: self.message(tr("HELP"), tr("Help"))), ("info", tr("About A7z-next..."), self.about)])
 
     def about(self):
         self.message("A7z-next %s - Termux:GUI\n\nCopyright \u00a9 2026 richardyusan\n%s\n\n7-Zip\nCopyright \u00a9 1999-2026 Igor Pavlov\n"

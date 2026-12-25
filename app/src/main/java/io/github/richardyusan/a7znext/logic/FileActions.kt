@@ -8,6 +8,7 @@ import io.github.richardyusan.a7znext.engine.FolderOp
 import io.github.richardyusan.a7znext.engine.ItemFlags
 import io.github.richardyusan.a7znext.engine.S_OK
 import io.github.richardyusan.a7znext.engine.errnoToResult
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.lang.tr
@@ -372,7 +373,7 @@ suspend fun App.test(p: Panel) {
         testFiles(files.map { p.fullPath(it) }, f.engine)
     }
     if (res.isOk) message(
-        res.okTitle.ifEmpty { "7-Zip" }, res.okText.ifEmpty { Lang[Ids.IDS_MESSAGE_NO_ERRORS] }, MessageKind.INFO,
+        res.okTitle.ifEmpty { APP_NAME }, res.okText.ifEmpty { Lang[Ids.IDS_MESSAGE_NO_ERRORS] }, MessageKind.INFO,
     )
 }
 

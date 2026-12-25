@@ -402,7 +402,7 @@ class WindowTest(Files):
         ui.main_window("pic.png")
         ui.tap("Help")
         ui.dialog("Help")
-        ui.tap("About 7-Zip...")
+        ui.tap("About A7z-next...")
         ui.find("richardyusan", False)
         self.assertIn("Igor Pavlov", " ".join(ui.texts()))
         ui.tap("OK")

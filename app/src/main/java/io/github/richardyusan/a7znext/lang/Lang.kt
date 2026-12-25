@@ -7,6 +7,9 @@ import androidx.compose.runtime.setValue
 import io.github.richardyusan.a7znext.engine.Engine
 import java.util.Locale
 
+/** Name of the app in all texts. The name "7-Zip" is only used for the original program: copyright, licenses, documentation. */
+const val APP_NAME = "A7z-next"
+
 class LangInfo(val code: String, val englishName: String, val nativeName: String)
 
 /** Strings for current language. Files of 7-Zip are used for strings of 7-Zip. */
@@ -89,7 +92,13 @@ object Lang {
         }.sortedBy { it.englishName }
 
     private fun read(assets: AssetManager, name: String, maxId: Int = Int.MAX_VALUE): Map<Int, String> =
-        assets.open("Lang/$name").bufferedReader().use { r -> parse(r.lineSequence(), maxId) }
+        assets.open("Lang/$name").bufferedReader().use { r -> rename(parse(r.lineSequence(), maxId)) }
+
+    private val ORIGINAL_NAME = Regex("7-&?zip", RegexOption.IGNORE_CASE)
+
+    /** The files of languages are from 7-Zip, so they contain its name. Only the text about the license of 7-Zip keeps it. */
+    fun rename(strings: Map<Int, String>): Map<Int, String> =
+        strings.mapValues { (id, s) -> if (id == Ids.IDT_ABOUT_INFO) s else s.replace(ORIGINAL_NAME, APP_NAME) }
 
     fun parse(lines: Sequence<String>, maxId: Int = Int.MAX_VALUE): Map<Int, String> {
         val map = HashMap<Int, String>()

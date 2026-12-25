@@ -450,8 +450,8 @@ private fun AccessCard(app: App, modifier: Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(Icons.FolderUp, null, Modifier.size(56.dp), tint = Color.Unspecified)
-        Text(tr("7-Zip needs access to files"), color = l.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-        Text(tr("Allow access to all files, so 7-Zip can show folders, create and extract archives."), color = l.dimText, fontSize = 14.sp, lineHeight = 19.sp, textAlign = TextAlign.Center)
+        Text(tr("A7z-next needs access to files"), color = l.text, fontSize = 17.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(tr("Allow access to all files, so A7z-next can show folders, create and extract archives."), color = l.dimText, fontSize = 14.sp, lineHeight = 19.sp, textAlign = TextAlign.Center)
         MainButton(tr("Allow access")) { app.requestStorageAccess() }
     }
 }

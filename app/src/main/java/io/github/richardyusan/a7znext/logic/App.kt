@@ -17,6 +17,7 @@ import io.github.richardyusan.a7znext.engine.E_ABORT
 import io.github.richardyusan.a7znext.engine.Engine
 import io.github.richardyusan.a7znext.engine.EngineException
 import io.github.richardyusan.a7znext.engine.Native
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.lang.tr
@@ -279,7 +280,7 @@ class App(
             val res = show(
                 MessageDialog(
                     tr("Root access"),
-                    tr("7-Zip will work with root access. It can change and delete system files. Wrong changes can damage the system, and the device can stop starting.\n\nDo you want to continue?"),
+                    tr("A7z-next will work with root access. It can change and delete system files. Wrong changes can damage the system, and the device can stop starting.\n\nDo you want to continue?"),
                     MessageKind.WARNING, listOf(Lang[Ids.IDS_CONTINUE], Lang[Ids.CANCEL]),
                 ),
             )
@@ -293,7 +294,7 @@ class App(
         } catch (x: Exception) {
             message(
                 tr("Root access"),
-                tr("Cannot get root access. The device must have Magisk, KernelSU, APatch or a similar program, and it must allow access for 7-Zip.") +
+                tr("Cannot get root access. The device must have Magisk, KernelSU, APatch or a similar program, and it must allow access for A7z-next.") +
                     "\n\n" + (x.message ?: x.toString()),
                 MessageKind.ERROR,
             )
@@ -338,9 +339,9 @@ class App(
         show(MessageDialog(title, text, kind, listOf(Lang[Ids.OK])))
     }
 
-    suspend fun error(text: String) = message("7-Zip", text)
+    suspend fun error(text: String) = message(APP_NAME, text)
     suspend fun error(id: Int) = error(Lang[id])
-    suspend fun error(code: Int, caption: String = "7-Zip", prefix: String = "") {
+    suspend fun error(code: Int, caption: String = APP_NAME, prefix: String = "") {
         if (code != E_ABORT) message(caption, (if (prefix.isEmpty()) "" else prefix + "\n") + errorText(code))
     }
     suspend fun errno(errno: Int, prefix: String = "") = error(io.github.richardyusan.a7znext.engine.errnoToResult(errno), prefix = prefix)

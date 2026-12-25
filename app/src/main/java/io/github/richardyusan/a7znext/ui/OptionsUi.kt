@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.lang.tr
@@ -54,7 +55,7 @@ import io.github.richardyusan.a7znext.logic.Settings
 fun OptionsUi(app: App, d: OptionsDialog) {
     var page by remember { mutableIntStateOf(d.page) }
     val l = look
-    val names = listOf(Lang[Ids.IDD_SYSTEM], "7-Zip", Lang[Ids.IDD_FOLDERS], Lang[Ids.IDD_EDIT], Lang[Ids.IDD_SETTINGS], tr("Root"), Lang[Ids.IDD_LANG])
+    val names = listOf(Lang[Ids.IDD_SYSTEM], APP_NAME, Lang[Ids.IDD_FOLDERS], Lang[Ids.IDD_EDIT], Lang[Ids.IDD_SETTINGS], tr("Root"), Lang[Ids.IDD_LANG])
     DialogFrame(Lang[Ids.IDS_OPTIONS], d::back, 620.dp, scroll = false, buttons = {
         HelpButton(app, "fm/options.htm")
         MainButton(Lang[Ids.OK]) { d.close(Unit) }
@@ -87,7 +88,7 @@ fun OptionsUi(app: App, d: OptionsDialog) {
 @Composable
 private fun ColumnScope.SystemPage(app: App) {
     val l = look
-    Label(tr("7-Zip can open files of these types from other programs. Android asks for the program, when you open a file."), maxLines = 6)
+    Label(tr("A7z-next can open files of these types from other programs. Android asks for the program, when you open a file."), maxLines = 6)
     Row(Modifier.clip(l.smallShape).background(l.window).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(if (app.hasStorageAccess) Icons.Check else Icons.Close, null, Modifier.size(22.dp), tint = if (app.hasStorageAccess) Color(0xFF12A52E) else l.rootAccent)
         Label(tr("Access to all files"), Modifier.weight(1f).padding(horizontal = 10.dp))
@@ -155,7 +156,7 @@ private fun ColumnScope.EditorPage(app: App) {
     val tabs = listOf(2, 3, 4, 8)
     LabeledCombo(tr("Tab size"), tabs.map { "$it" }, tabs.indexOf(s.editorTabSize), fieldWidth = 110.dp) { s.editorTabSize = tabs[it] }
     Text(
-        "fun main() {\n" + " ".repeat(s.editorTabSize) + "println(\"7-Zip\")\n}",
+        "fun main() {\n" + " ".repeat(s.editorTabSize) + "println(\"$APP_NAME\")\n}",
         Modifier.fillMaxWidth().clip(look.smallShape).background(look.window).padding(12.dp), color = look.text, fontFamily = FontFamily.Monospace,
         fontSize = s.editorFontSize.sp, lineHeight = (s.editorFontSize * 1.35f).sp,
     )
@@ -199,7 +200,7 @@ private fun ColumnScope.RootPage(app: App) {
     }
     CheckBox(tr("Use root access for folders that Android protects"), s.rootMode) { s.rootMode = it; app.updatePlaces() }
     Label(
-        tr("With root access 7-Zip shows all folders, for example /data, /system, /vendor. All commands work there: copy, move, delete, rename, edit, permissions, owner, archives. The device must have Magisk, KernelSU, APatch or a similar program."),
+        tr("With root access A7z-next shows all folders, for example /data, /system, /vendor. All commands work there: copy, move, delete, rename, edit, permissions, owner, archives. The device must have Magisk, KernelSU, APatch or a similar program."),
         maxLines = 20,
     )
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

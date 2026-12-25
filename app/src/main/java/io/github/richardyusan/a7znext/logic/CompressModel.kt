@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import org.json.JSONObject
@@ -753,7 +754,7 @@ class CompressDialog(
         val volumes = if (volume.isBlank()) emptyList() else VolumeSizes.parse(volume.trim())
             ?: return app.error(Ids.IDS_INCORRECT_VOLUME_SIZE)
         if (volumes.isNotEmpty() && volumes.last() < 100 shl 10)
-            if (!app.confirm("7-Zip", Lang.format(Ids.IDS_SPLIT_CONFIRM, volumes.last()))) return
+            if (!app.confirm(APP_NAME, Lang.format(Ids.IDS_SPLIT_CONFIRM, volumes.last()))) return
 
         with(app.settings) {
             archiveType = format.name

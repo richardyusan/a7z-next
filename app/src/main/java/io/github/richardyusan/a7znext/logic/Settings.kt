@@ -63,7 +63,7 @@ class Settings(private val prefs: SharedPreferences) {
     var timeLevel by Pref("timeLevel", -1)
     var timeUtc by Pref("timeUtc", false)
 
-    // page "7-Zip": items of context menu
+    // page with the name of the app: items of context menu
     var menuCascaded by Pref("menuCascaded", false)
     var menuIcons by Pref("menuIcons", true)
     var menuHidden by ListPref("menuHidden")

@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import io.github.richardyusan.a7znext.engine.ItemFlags
+import io.github.richardyusan.a7znext.lang.APP_NAME
 import io.github.richardyusan.a7znext.lang.Ids
 import io.github.richardyusan.a7znext.lang.Lang
 import io.github.richardyusan.a7znext.lang.tr
@@ -322,7 +323,7 @@ class Commands(private val app: App, private val exit: () -> Unit) {
         val file = one != null && !p.items.isDir(one)
         var zip: List<MenuItem?> = zipItems(p).filter { it.first !in s.menuHidden }.map { it.second }
         if (!s.menuIcons) zip = zip.map { m -> m?.let { MenuItem(it.text, null, it.checked, it.enabled, it.children, action = it.action) } }
-        if (s.menuCascaded && zip.isNotEmpty()) zip = listOf(MenuItem("7-Zip", Icons.Archive, children = zip, colored = true))
+        if (s.menuCascaded && zip.isNotEmpty()) zip = listOf(MenuItem(APP_NAME, Icons.Archive, children = zip, colored = true))
         val writable = p.folder?.isReadOnly != true
         val list = ArrayList<MenuItem?>()
         if (one != null) list += MenuItem(Lang[Ids.IDM_OPEN], Icons.OpenIn, bold = true) { open(p, OpenMode.AUTO) }
