@@ -1,6 +1,6 @@
 # Tests the engine, the app and the Termux version, and builds the APK.
 #
-# A tag like v26.06.0 also publishes the APK as a GitHub release.
+# A tag like v26.06.0, also from the page "Draft a new release", publishes the APK as a GitHub release.
 #
 # The release key is optional. Secrets:
 #   A7Z_KEYSTORE_BASE64 (output of "base64 -w0 key.jks"), A7Z_KEYSTORE_PASSWORD, A7Z_KEY_ALIAS, A7Z_KEY_PASSWORD
@@ -108,6 +108,7 @@ jobs:
         with: { name: a7z-next-apk, path: dist }
       - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           KEYSTORE: ${{ needs.apk.outputs.keystore }}
         run: |
           cat > notes.md <<'END'
@@ -123,4 +124,10 @@ jobs:
           if [ -z "$KEYSTORE" ]; then
             printf '\n> [!NOTE]\n> This APK is signed with a temporary key. Uninstall it before you install another version.\n' >> notes.md
           fi
-          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "A7z-next ${GITHUB_REF_NAME#v}" --notes-file notes.md --generate-notes
+          if body=$(gh release view "$GITHUB_REF_NAME" --json body --jq .body); then
+            # the release was made in the web page of GitHub: only the files are missing, and maybe the notes
+            [ -n "$body" ] || gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "A7z-next ${GITHUB_REF_NAME#v}" --notes-file notes.md --generate-notes
+          fi
