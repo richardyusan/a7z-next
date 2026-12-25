@@ -41,7 +41,7 @@ Browse, edit, rename, delete and add files inside of an archive without extracti
 <tr>
 <td valign="top">
 
-### 🔐 Root explorer
+### 🔐 Files of the system with root
 Opens `/data`, `/system`, `/vendor` and all other folders of rooted devices. Copy, edit, archive, change permissions and owner there.
 
 </td>
@@ -102,9 +102,6 @@ Android 7.0 or later: `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`.
 Do you want to try it without the APK? The folder [`termux`](termux) has a small version for [Termux](https://termux.dev) with the plugin
 [Termux:GUI](https://github.com/termux/termux-gui). It has the same look, and it works with the program `7zip` from Termux.
 
-<img src="docs/screenshots/termux-add.png" width="180" align="right" alt="Add to Archive in the Termux version">
-<img src="docs/screenshots/termux.png" width="180" align="right" alt="Termux version">
-
 1. Install **Termux** and **Termux:GUI** from the same source, for example both from F-Droid
    ([Termux](https://f-droid.org/packages/com.termux/), [Termux:GUI](https://f-droid.org/packages/com.termux.gui/)).
    Apps from different sources can't work together.
@@ -123,7 +120,11 @@ show images and edit text, and it has a root mode.
 The APK can do more: highlighting and line numbers in the notepad, gestures in the image viewer, themes, two panels,
 background operations and all options of 7-Zip, because the plugin has only simple controls.
 
-<br clear="both">
+<div align="center">
+
+<img src="docs/screenshots/termux.png" width="220" alt="Termux version"> &nbsp;&nbsp; <img src="docs/screenshots/termux-add.png" width="220" alt="Add to Archive in the Termux version">
+
+</div>
 
 ## 👆 Use
 
