@@ -58,6 +58,8 @@ jobs:
   apk:
     name: APK
     runs-on: ubuntu-24.04
+    outputs:
+      keystore: ${{ env.A7Z_KEYSTORE }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -106,4 +108,19 @@ jobs:
         with: { name: a7z-next-apk, path: dist }
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "A7z-next ${GITHUB_REF_NAME#v}" --generate-notes
+          KEYSTORE: ${{ needs.apk.outputs.keystore }}
+        run: |
+          cat > notes.md <<'END'
+          7-Zip for Android with touch control, root explorer, notepad and image viewer.
+
+          **Install:** download the `.apk` file below and open it. It works on Android 7.0 or later with all processor types
+          (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`). At the first start, allow access to all files.
+
+          **Termux version:** `curl -fsSL https://raw.githubusercontent.com/richardyusan/a7z-next/main/termux/install.sh | bash`
+
+          Please report problems in [Issues](https://github.com/richardyusan/a7z-next/issues).
+          END
+          if [ -z "$KEYSTORE" ]; then
+            printf '\n> [!NOTE]\n> This APK is signed with a temporary key. Uninstall it before you install another version.\n' >> notes.md
+          fi
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "A7z-next ${GITHUB_REF_NAME#v}" --notes-file notes.md --generate-notes

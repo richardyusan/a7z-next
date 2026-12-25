@@ -4,13 +4,14 @@
 
 <br>
 
+[![Latest version](https://img.shields.io/github/v/release/richardyusan/a7z-next?label=download&color=FF8F1F)](https://github.com/richardyusan/a7z-next/releases/latest)
 [![Build](https://github.com/richardyusan/a7z-next/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/richardyusan/a7z-next/actions/workflows/android.yml)
 ![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![7-Zip 26.06](https://img.shields.io/badge/7--Zip-26.06-E07800)
 [![License: LGPL](https://img.shields.io/badge/license-LGPL--2.1--or--later-blue)](LICENSE)
 
-**[Install](#-install)** · **[Termux version](#-termux-version)** · **[Use](#-use)** · **[Root explorer](#-root-explorer)** · **[Build](#-build-from-source)** · **[Report a problem](https://github.com/richardyusan/a7z-next/issues)**
+**[Download](https://github.com/richardyusan/a7z-next/releases/latest)** · **[Install](#-install)** · **[Termux version](#-termux-version)** · **[Use](#-use)** · **[Root explorer](#-root-explorer)** · **[Build](#-build-from-source)** · **[Report a problem](https://github.com/richardyusan/a7z-next/issues)**
 
 </div>
 
@@ -88,8 +89,7 @@ Opens and receives files from other apps, works in background with a notificatio
 
 Android 7.0 or later: `arm64-v8a`, `armeabi-v7a`, `x86_64` and `x86`.
 
-1. Download the APK from [Releases](https://github.com/richardyusan/a7z-next/releases). If there is no release yet, sign in to GitHub, open the
-   latest successful run in [Actions](https://github.com/richardyusan/a7z-next/actions/workflows/android.yml?query=branch%3Amain+is%3Asuccess) and download the artifact `a7z-next-apk`.
+1. Download the APK from the [latest release](https://github.com/richardyusan/a7z-next/releases/latest).
 2. Open the APK and allow the installation.
 3. At the first start, allow access to all files. A file manager can't work without it.
 
