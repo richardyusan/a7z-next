@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="256" height="256">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD54A"/><stop offset="0.5" stop-color="#FFA726"/><stop offset="1" stop-color="#FF6D1F"/></linearGradient>
+<linearGradient id="m" x1="-6" y1="0" x2="6" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C5CDDC"/></linearGradient>
+<linearGradient id="g" x1="-8" y1="26.2" x2="8" y2="44.2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6FF0AB"/><stop offset="1" stop-color="#22C36B"/></linearGradient>
+<linearGradient id="n" x1="36" y1="28" x2="60" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2A3260"/><stop offset="1" stop-color="#141934"/></linearGradient>
+<linearGradient id="s" x1="50" y1="50" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#B23A00" stop-opacity=".42"/><stop offset="1" stop-color="#B23A00" stop-opacity=".0"/></linearGradient>
+<clipPath id="c"><rect x="19" y="19" width="70" height="70" rx="17"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="108" height="108" fill="url(#b)"/>
+<path d="M0,0 H74 L0,74 z" fill="#fff" fill-opacity=".16"/><path d="M0,0 H46 L0,46 z" fill="#fff" fill-opacity=".14"/>
+<g transform="translate(3.780 2.720) scale(0.93)">
+<path d="M29.67,42.33 L99.67,112.33 H147.33 V100.67 L77.33,30.67 z M47.67,80.33 l70,70 h40 v-60 L77.33,42.33 z" fill="url(#s)"/>
+<path d="M35.5,36.5 H71.5 L53.5,74.5" fill="none" stroke="url(#n)" stroke-width="16.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(71.5 36.5) rotate(25.346)">
+<path d="M-4.00,1.80 h5.00 a1.1,1.1 0 0 1 1.1,1.1 v1.10 a1.1,1.1 0 0 1 -1.1,1.1 h-5.00 a1.1,1.1 0 0 1 -1.1,-1.1 v-1.10 a1.1,1.1 0 0 1 1.1,-1.1 z M-1.00,6.70 h5.00 a1.1,1.1 0 0 1 1.1,1.1 v1.10 a1.1,1.1 0 0 1 -1.1,1.1 h-5.00 a1.1,1.1 0 0 1 -1.1,-1.1 v-1.10 a1.1,1.1 0 0 1 1.1,-1.1 z M-4.00,11.60 h5.00 a1.1,1.1 0 0 1 1.1,1.1 v1.10 a1.1,1.1 0 0 1 -1.1,1.1 h-5.00 a1.1,1.1 0 0 1 -1.1,-1.1 v-1.10 a1.1,1.1 0 0 1 1.1,-1.1 z M-1.00,16.50 h5.00 a1.1,1.1 0 0 1 1.1,1.1 v1.10 a1.1,1.1 0 0 1 -1.1,1.1 h-5.00 a1.1,1.1 0 0 1 -1.1,-1.1 v-1.10 a1.1,1.1 0 0 1 1.1,-1.1 z M-4.00,21.40 h5.00 a1.1,1.1 0 0 1 1.1,1.1 v1.10 a1.1,1.1 0 0 1 -1.1,1.1 h-5.00 a1.1,1.1 0 0 1 -1.1,-1.1 v-1.10 a1.1,1.1 0 0 1 1.1,-1.1 z" fill="url(#m)"/>
+<path d="M-4.4,40.80 h8.8 v9.4 a4.4,4.4 0 0 1 -8.8,0 z M-1.8,44.80 v5.4 a1.8,1.8 0 0 0 3.6,0 v-5.4 z" fill="#E9EDF5" fill-rule="evenodd"/>
+<path d="M-7,26.2 h14 a2.8,2.8 0 0 1 2.8,3.2 l-1.5,10 a4,4 0 0 1 -4,3.4 h-8.6 a4,4 0 0 1 -4,-3.4 l-1.5,-10 a2.8,2.8 0 0 1 2.8,-3.2 z" fill="url(#g)"/><path d="M0.00,30.60 h0.00 a2.2,2.2 0 0 1 2.2,2.2 v3.60 a2.2,2.2 0 0 1 -2.2,2.2 h-0.00 a2.2,2.2 0 0 1 -2.2,-2.2 v-3.60 a2.2,2.2 0 0 1 2.2,-2.2 z" fill="#14341F"/>
+</g></g>
+</g></svg>

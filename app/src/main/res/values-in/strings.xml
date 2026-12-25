@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_archive">Buka di 7-Zip</string>
+    <string name="add_to_archive">Tambahkan ke arsip</string>
+    <string name="notepad">Notepad 7-Zip</string>
+    <string name="image_viewer">Penampil Gambar 7-Zip</string>
+</resources>
