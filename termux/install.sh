@@ -38,7 +38,7 @@ if [ -n "$need" ]; then
     pkg install -y $need </dev/null
 fi
 
-src=$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd || true)
+src=$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd) || src=
 temp=
 trap '[ -z "$temp" ] || rm -rf "$temp"' EXIT
 if [ ! -f "$src/a7z.py" ] || [ ! -f "$src/a7z_ops.py" ]; then
