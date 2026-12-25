@@ -527,6 +527,7 @@ class Remote:
 
 
 def server():
+    os.umask(0o022)  # some versions of su have umask 0
     out = sys.stdout.buffer
     lock = threading.Lock()
 

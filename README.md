@@ -87,6 +87,8 @@ Files that aren't archives, texts or images are opened in other apps. **Tools �
 ## Root explorer
 
 Choose **Tools → Root explorer** (settings: **Tools → Options → Root**). The device must have Magisk, KernelSU, APatch or a similar program that gives `su`.
+<img src="docs/screenshots/root.png" width="200" align="right" alt="Root explorer">
+
 Then 7-Zip works with files of the system through a separate process with root access; without this option the app never asks for it.
 
 - All commands work in protected folders: copy, move, delete, rename, edit, archive and extract.

@@ -37,7 +37,8 @@ class RootAccess(private val context: Context, private val onLost: () -> Unit) {
         val app = if (Process.is64Bit()) "app_process64" else "app_process32"
         val lib = File(context.applicationInfo.nativeLibraryDir, "liba7z.so").path
         fun q(s: String) = "'" + s.replace("'", "'\\''") + "'"
-        return "APP=/system/bin/$app; [ -x \$APP ] || APP=/system/bin/app_process; " +
+        // some versions of su have umask 0: then all apps could change new files
+        return "umask 022; APP=/system/bin/$app; [ -x \$APP ] || APP=/system/bin/app_process; " +
             "CLASSPATH=${q(context.applicationInfo.sourceDir)} exec \$APP /system/bin --nice-name=a7znext_root " +
             "${RootServer::class.java.name} ${q(lib)}"
     }
