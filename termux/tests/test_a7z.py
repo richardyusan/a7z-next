@@ -225,6 +225,9 @@ class WindowTest(Files):
         self.write("home/docs/deep/file.bin", b"\0\1\2" * 100)
         self.write("home/pic.png", a7z.line_image(20))
         self.write("home/other.png", a7z.line_image(30))
+        # the program remembers settings of the previous test
+        if os.path.exists(a7z.CONFIG):
+            os.remove(a7z.CONFIG)
         self.result = []
         self.thread = threading.Thread(target=lambda: self.result.append(a7z.main([self.path("home")])), daemon=True)
         self.thread.start()

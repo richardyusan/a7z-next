@@ -32,6 +32,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y 7zip shellcheck
       - run: shellcheck termux/install.sh
       - run: python3 termux/tests/test_a7z.py
+      - name: Root mode
+        run: sudo python3 termux/tests/test_a7z.py RootTest
 
   test:
     name: Engine and app
